@@ -8,13 +8,15 @@ on:
 jobs:
   build-macos:
     name: Build macOS (${{ matrix.arch }})
-    runs-on: macos-14
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         include:
           - arch: arm64
+            os: macos-15
             output_name: tool_arm64.command
           - arch: x86_64
+            os: macos-15-intel
             output_name: tool_x86_64.command
 
     steps:
@@ -34,39 +36,23 @@ jobs:
 
       - name: Build Executable with Nuitka
         run: |
-          if [ "${{ matrix.arch }}" == "x86_64" ]; then
-            arch -x86_64 python -m nuitka --onefile \
-              --deployment \
-              --macos-app-icon=logo.icns \
-              --remove-output \
-              --jobs=16 \
-              --disable-ccache \
-              -o ${{ matrix.output_name }} \
-              tool.py
-          else
-            python -m nuitka --onefile \
-              --deployment \
-              --macos-app-icon=logo.icns \
-              --remove-output \
-              --jobs=16 \
-              --disable-ccache \
-              -o ${{ matrix.output_name }} \
-              tool.py
-          fi
+          python -m nuitka --onefile \
+            --deployment \
+            --macos-app-icon=logo.icns \
+            --remove-output \
+            --jobs=16 \
+            --disable-ccache \
+            -o ${{ matrix.output_name }} \
+            tool.py
 
       - name: Test Executable Execution on Action Runner
         run: |
           echo "=========================================="
           echo "TESTING BINARY OUTPUT FOR ARCH: ${{ matrix.arch }}"
           echo "=========================================="
-          
+
           chmod +x ${{ matrix.output_name }}
-          
-          if [ "${{ matrix.arch }}" == "x86_64" ]; then
-            arch -x86_64 ./${{ matrix.output_name }} || true
-          else
-            ./${{ matrix.output_name }} || true
-          fi
+          ./${{ matrix.output_name }} || true
 
       - name: Upload Only Executable Binary
         uses: actions/upload-artifact@v4
