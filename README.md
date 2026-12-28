@@ -62,18 +62,34 @@ dump/dump.cs
 
 ### ▶️ How to Run:
 
-#### 🪟 Windows:
+You can either run the **pre-built executable** or run directly from the **Python source script** (`tool.py`):
+
+#### 📦 Option 1: Pre-built Executables
+
+##### 🪟 Windows:
 Double-click the executable file:
 ```cmd
 Tool.exe
 ```
 
-#### 🍏 macOS:
+##### 🍏 macOS:
 Double-click the `.command` file corresponding to your system architecture:
 - **Apple Silicon (M-Series Chips):** `tool_arm64.command`
 - **Intel (x86_64 Chips):** `tool_x86_64.command`
 
 *(Note: If blocked by macOS Gatekeeper on the first run, open Terminal and grant permissions using: `chmod +x tool_*.command && xattr -d com.apple.quarantine tool_*.command`)*
+
+#### 🐍 Option 2: Run from Python Source (`tool.py`)
+Install the required dependencies:
+```bash
+pip install colorama jsonc-parser
+```
+
+Then run the tool:
+```bash
+python tool.py
+```
+*(Use `python3 tool.py` if `python` is not mapped to Python 3.)*
 
 ---
 

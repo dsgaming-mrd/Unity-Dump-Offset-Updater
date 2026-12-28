@@ -1,19 +1,39 @@
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.spec
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# PyInstaller / Build artifacts & executables
 build/
 dist/
-*.build/
-*.dist/
-*.exe.cache/
-*.part*
-*.const
-*.lib
-*.exp
+*.spec
 *.manifest
-*.dll
+*.exe
+*.command
+
+# Backup
+backup/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# IDE / Editors
 .vscode/
 .idea/
-*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini
